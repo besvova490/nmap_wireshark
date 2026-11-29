@@ -20,7 +20,7 @@
 
 Налаштування NAT-мережі `nmap-homework` у VirtualBox:
 
-![Налаштування мережі VirtualBox](screenshots/01_virtualbox_network.png)
+![Налаштування мережі VirtualBox](screenshots/01_virtualbox_nat_network.png)
 
 ---
 
