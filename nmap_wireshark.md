@@ -15,10 +15,10 @@
 | Скануючий хост (Wireshark на `eth0`) | Kali Linux, nmap 7.99 | `10.0.2.15` | `08:00:27:fe:89:f9` |
 | Ціль сканування | Linux (VirtualBox) | `10.0.2.3` | `08:00:27:ee:7e:d8` |
 
-- Обидві ВМ підключені до однієї мережі VirtualBox, маска `255.255.255.0`.
+- Обидві ВМ підключені до однієї **NAT-мережі** VirtualBox `nmap-homework`: IPv4-префікс `10.0.2.0/24`, DHCP увімкнено, IPv6 вимкнено.
 - DNS-сервер: `192.168.0.1`.
 
-Налаштування мережі `nmap-home-work` у VirtualBox:
+Налаштування NAT-мережі `nmap-homework` у VirtualBox:
 
 ![Налаштування мережі VirtualBox](screenshots/01_virtualbox_network.png)
 
