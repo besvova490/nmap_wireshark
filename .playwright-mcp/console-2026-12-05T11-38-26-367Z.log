@@ -1,2 +1,0 @@
-[    5203ms] [ERROR] Failed to load resource: the server responded with a status of 503 () @ https://web.archive.org/cdx/search/cdx?url=khai.edu*&filter=urlkey:.*uzun.*&fl=timestamp,original,mimetype:1
-[    5401ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://web.archive.org/favicon.ico:1

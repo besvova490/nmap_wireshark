@@ -1,5 +1,0 @@
-[    1543ms] [LOG] donation-banner loaded {version: 1.1.1} @ https://archive.org/includes/build/js/archive.min.js?v=0280e9fa:638
-[    1576ms] [LOG] PSA Donation Banner CTA:  [] @ https://archive.org/includes/build/js/archive.min.js?v=0280e9fa:638
-[    1579ms] [LOG] PSA Donation Banner donationOrigin:  {responsiveMode: Desktop, currentWindowWidth: 1200, origin: DonateBanner-20261130EOYdeploy1-WB2026EOYdeploy1Desktop-Desktop} @ https://archive.org/includes/build/js/archive.min.js?v=0280e9fa:638
-[    6782ms] [ERROR] Failed to load resource: the server responded with a status of 503 () @ https://web.archive.org/web/timemap/json?url=khai.edu%2Fcsp%2Fnauchportal%2FArhiv%2FEUPMG%2F2010&matchType=prefix&collapse=urlkey&output=json&fl=original%2Cmimetype%2Ctimestamp%2Cendtimestamp%2Cgroupcount%2Cuniqcount&filter=!statuscode%3A%5B45%5D..&limit=10000&_=1796470643820:1
-[    6785ms] [LOG] o.Event @ https://web-static.archive.org/_static/waybackjs/url-query.4a3b88c93bf90db2021f.chunk.js:2
