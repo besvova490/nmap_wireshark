@@ -1,0 +1,254 @@
+- generic [ref=f46e1]:
+  - banner [ref=f46e2]:
+    - button "Close banner" [ref=f46e3] [cursor=pointer]
+    - generic [ref=f46e6]:
+      - generic [ref=f46e7]: Please Don't Scroll Past ThisCan you chip in? The Wayback Machine is fighting for universal access to quality information; we keep the record straight by preserving government websites, news articles, historical data, and more. The Internet Archive, which runs this project, is a nonprofit powered by online donations averaging about $14. We’d be deeply grateful if you'd join the one in a thousand users that support us financially.We understand that not everyone can donate right now, but if you can afford to contribute this Saturday, we promise it will be put to good use. Our resources are crucial for knowledge lovers everywhere—so if you find our resources useful, please pitch in.
+      - generic [ref=f46e16]:
+        - generic [ref=f46e20]:
+          - generic [ref=f46e21]: Choose an amount (USD)
+          - generic [ref=f46e22]:
+            - generic:
+              - list [ref=f46e23]:
+                - listitem [ref=f46e24]:
+                  - generic [ref=f46e25]:
+                    - radio "$10"
+                    - generic [ref=f46e26] [cursor=pointer]: $10
+                - listitem [ref=f46e27]:
+                  - generic [ref=f46e28]:
+                    - radio "$14" [checked]
+                    - generic [ref=f46e29] [cursor=pointer]: $14
+                - listitem [ref=f46e30]:
+                  - generic [ref=f46e31]:
+                    - radio "$50"
+                    - generic [ref=f46e32] [cursor=pointer]: $50
+                - listitem [ref=f46e33]:
+                  - generic [ref=f46e34]:
+                    - 'radio "Custom: $"'
+                    - generic [ref=f46e35] [cursor=pointer]:
+                      - generic [ref=f46e36]: "Custom: $"
+                      - textbox [ref=f46e37]
+              - generic [ref=f46e38]:
+                - generic [ref=f46e39]:
+                  - checkbox "I'll generously add $0.60 to cover fees." [ref=f46e40]
+                  - generic [ref=f46e41]: I'll generously add $0.60 to cover fees.
+                - generic [ref=f46e42]:
+                  - checkbox "Make this monthly" [ref=f46e43]
+                  - generic [ref=f46e44]: Make this monthly
+        - generic [ref=f46e45]:
+          - button "Continue" [ref=f46e46] [cursor=pointer]
+          - link "Remind Me" [ref=f46e48] [cursor=pointer]:
+            - /url: "#donate_dropdown"
+  - generic [ref=f46e51]:
+    - navigation [ref=f46e54]:
+      - link "Internet Archive logo A line drawing of the Internet Archive headquarters building façade." [ref=f46e56] [cursor=pointer]:
+        - /url: https://archive.org/
+        - img "Internet Archive logo A line drawing of the Internet Archive headquarters building façade." [ref=f46e57]
+      - navigation [ref=f46e82]:
+        - generic [ref=f46e83]:
+          - link [ref=f46e84] [cursor=pointer]:
+            - /url: https://web.archive.org
+            - img "Web icon An illustration of a computer application window" [ref=f46e86]
+            - text: web
+          - link "Texts icon An illustration of an open book. Texts" [ref=f46e88] [cursor=pointer]:
+            - /url: https://archive.org/details/texts
+            - img "Texts icon An illustration of an open book." [ref=f46e90]
+            - generic [ref=f46e91]: Texts
+          - link "Video icon An illustration of two cells of a film strip. Video" [ref=f46e92] [cursor=pointer]:
+            - /url: https://archive.org/details/movies
+            - img "Video icon An illustration of two cells of a film strip." [ref=f46e94]
+            - generic [ref=f46e96]: Video
+          - link "Audio icon An illustration of an audio speaker. Audio" [ref=f46e97] [cursor=pointer]:
+            - /url: https://archive.org/details/audio
+            - img "Audio icon An illustration of an audio speaker." [ref=f46e99]
+            - generic [ref=f46e104]: Audio
+          - link "Software icon An illustration of a 3.5\" floppy disk. Software" [ref=f46e105] [cursor=pointer]:
+            - /url: https://archive.org/details/software
+            - img "Software icon An illustration of a 3.5\" floppy disk." [ref=f46e107]
+            - generic [ref=f46e108]: Software
+          - link "Images icon An illustration of two photographs. Images" [ref=f46e109] [cursor=pointer]:
+            - /url: https://archive.org/details/image
+            - img "Images icon An illustration of two photographs." [ref=f46e111]
+            - generic [ref=f46e113]: Images
+      - generic [ref=f46e114]:
+        - search [ref=f46e116]:
+          - generic [ref=f46e117]:
+            - button "Toggle options All" [ref=f46e121] [cursor=pointer]:
+              - generic [ref=f46e122]: Toggle options
+              - generic [ref=f46e123]: All
+            - generic [ref=f46e131]:
+              - generic [ref=f46e132]: Search the Archive. Filters and Advanced Search available below.
+              - textbox "Search the Archive. Filters and Advanced Search available below." [ref=f46e133]:
+                - /placeholder: Search
+            - button "Search" [ref=f46e134] [cursor=pointer]
+        - generic [ref=f46e137]:
+          - button "Toggle login menu" [ref=f46e138] [cursor=pointer]:
+            - img "User icon An illustration of a person's head and chest." [ref=f46e139]
+          - generic [ref=f46e141]:
+            - link "Sign up" [ref=f46e142] [cursor=pointer]:
+              - /url: https://archive.org/signup
+            - text: "|"
+            - link "Log in" [ref=f46e143] [cursor=pointer]:
+              - /url: https://archive.org/account/login
+        - link "Upload icon An illustration of a horizontal line over an up pointing arrow. Upload" [ref=f46e144] [cursor=pointer]:
+          - /url: https://archive.org/upload
+          - img "Upload icon An illustration of a horizontal line over an up pointing arrow." [ref=f46e145]
+          - text: Upload
+    - navigation [aria-hidden] [ref=f46e149]:
+      - list [ref=f46e150]:
+        - listitem [ref=f46e151]:
+          - link [ref=f46e152] [cursor=pointer]:
+            - /url: https://archive.org/signup
+            - text: Sign up for free
+        - listitem [ref=f46e153]:
+          - link [ref=f46e154] [cursor=pointer]:
+            - /url: https://archive.org/account/login
+            - text: Log in
+    - list [ref=f46e156]:
+      - listitem [ref=f46e157]:
+        - link "About" [ref=f46e158] [cursor=pointer]:
+          - /url: https://archive.org/about/
+      - listitem [ref=f46e159]:
+        - link "Blog" [ref=f46e160] [cursor=pointer]:
+          - /url: https://blog.archive.org
+      - listitem [ref=f46e161]:
+        - link "Events" [ref=f46e162] [cursor=pointer]:
+          - /url: https://archive.org/events
+      - listitem [ref=f46e163]:
+        - link "Projects" [ref=f46e164] [cursor=pointer]:
+          - /url: https://archive.org/projects/
+      - listitem [ref=f46e165]:
+        - link "Help" [ref=f46e166] [cursor=pointer]:
+          - /url: https://archive.org/about/faqs.php
+      - listitem [ref=f46e167]:
+        - link "Donate Donate icon An illustration of a heart shape" [ref=f46e168] [cursor=pointer]:
+          - /url: https://archive.org/donate?origin=iawww-TopNavDonateButton
+          - text: Donate
+          - img "Donate icon An illustration of a heart shape" [ref=f46e169]
+      - listitem [ref=f46e170]:
+        - link "Contact" [ref=f46e171] [cursor=pointer]:
+          - /url: https://archive.org/about/contact
+      - listitem [ref=f46e172]:
+        - link "Jobs" [ref=f46e173] [cursor=pointer]:
+          - /url: https://archive.org/about/jobs
+      - listitem [ref=f46e174]:
+        - link "Volunteer" [ref=f46e175] [cursor=pointer]:
+          - /url: https://archive.org/about/volunteer-positions
+  - generic [ref=f46e176]:
+    - link "f" [ref=f46e177] [cursor=pointer]:
+      - /url: "#"
+    - link "🐦" [ref=f46e179] [cursor=pointer]:
+      - /url: "#"
+  - generic [ref=f46e181]:
+    - generic [ref=f46e182]:
+      - link "From the Labs" [ref=f46e183] [cursor=pointer]:
+        - /url: https://wayback-labs.sf.archive.org/
+      - generic [ref=f46e185]:
+        - link "DONATE" [ref=f46e187] [cursor=pointer]:
+          - /url: //archive.org/donate/?origin=wbwww-CalndrDonateButton
+        - link [ref=f46e190] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f46e192]:
+          - generic [ref=f46e193]:
+            - text: Explore more than 1 trillion
+            - link "web pages" [ref=f46e194] [cursor=pointer]:
+              - /url: https://blog.archive.org/2016/10/23/defining-web-pages-web-sites-and-web-captures/
+            - text: saved over time
+          - generic [ref=f46e195]:
+            - generic [ref=f46e196]:
+              - combobox "Enter a URL or words related to a site’s home page" [ref=f46e197]: khai.edu/csp/nauchportal/Arhiv/EUPMG/2010
+              - button "Clear" [ref=f46e270] [cursor=pointer]: ×
+            - button "Submit" [ref=f46e200] [cursor=pointer]
+    - navigation [ref=f46e201]:
+      - generic "Calendar of khai.edu/csp/nauchportal/Arhiv/EUPMG/2010" [ref=f46e202]:
+        - link "Calendar" [ref=f46e203] [cursor=pointer]:
+          - /url: /web/*/khai.edu/csp/nauchportal/Arhiv/EUPMG/2010
+      - generic "Collections of khai.edu/csp/nauchportal/Arhiv/EUPMG/2010" [ref=f46e204]:
+        - text: ·
+        - link "Collections" [ref=f46e205] [cursor=pointer]:
+          - /url: /web/collections/*/khai.edu/csp/nauchportal/Arhiv/EUPMG/2010
+      - generic "Changes of khai.edu/csp/nauchportal/Arhiv/EUPMG/2010" [ref=f46e206]:
+        - text: ·
+        - link "Changes" [ref=f46e207] [cursor=pointer]:
+          - /url: /web/changes/khai.edu/csp/nauchportal/Arhiv/EUPMG/2010
+      - generic "Summary of khai.edu/csp/nauchportal/Arhiv/EUPMG/2010" [ref=f46e208]:
+        - text: ·
+        - link "Summary" [ref=f46e209] [cursor=pointer]:
+          - /url: /details/khai.edu/csp/nauchportal/Arhiv/EUPMG/2010
+      - generic "Site Map of khai.edu/csp/nauchportal/Arhiv/EUPMG/2010" [ref=f46e210]:
+        - text: ·
+        - link "Site Map" [ref=f46e211] [cursor=pointer]:
+          - /url: /web/sitemap/khai.edu/csp/nauchportal/Arhiv/EUPMG/2010
+      - generic "URLs of khai.edu/csp/nauchportal/Arhiv/EUPMG/2010" [ref=f46e212]: ·URLs
+    - generic [ref=f46e214]:
+      - searchbox [active] [ref=f46e219]: uzun
+      - table [ref=f46e222]:
+        - rowgroup [ref=f46e231]:
+          - row [ref=f46e232]:
+            - 'columnheader "URLURL: Activate to invert sorting" [ref=f46e233]':
+              - generic [ref=f46e234]:
+                - text: URL
+                - 'button "URL: Activate to invert sorting" [ref=f46e235]': ↑
+            - 'columnheader "MIME TypeMIME Type: Activate to sort" [ref=f46e236]':
+              - generic [ref=f46e237]:
+                - text: MIME Type
+                - 'button "MIME Type: Activate to sort"'
+            - 'columnheader "FromFrom: Activate to sort" [ref=f46e238]':
+              - generic [ref=f46e239]:
+                - text: From
+                - 'button "From: Activate to sort"'
+            - 'columnheader "ToTo: Activate to sort" [ref=f46e240]':
+              - generic [ref=f46e241]:
+                - text: To
+                - 'button "To: Activate to sort"'
+            - 'columnheader "CapturesCaptures: Activate to sort" [ref=f46e242]':
+              - generic [ref=f46e243]:
+                - text: Captures
+                - 'button "Captures: Activate to sort"'
+            - 'columnheader "DuplicatesDuplicates: Activate to sort" [ref=f46e244]':
+              - generic [ref=f46e245]:
+                - text: Duplicates
+                - 'button "Duplicates: Activate to sort"'
+            - 'columnheader "UniquesUniques: Activate to sort" [ref=f46e246]':
+              - generic [ref=f46e247]:
+                - text: Uniques
+                - 'button "Uniques: Activate to sort"'
+        - rowgroup [ref=f46e248]:
+          - row [ref=f46e275]:
+            - cell "Loading may take a while for large sites." [ref=f46e276]
+        - rowgroup
+      - generic [ref=f46e254]:
+        - generic [ref=f46e255]:
+          - status
+        - generic [ref=f46e256]:
+          - generic:
+            - navigation "pagination"
+    - generic [ref=f46e257]:
+      - link "FAQ" [ref=f46e258] [cursor=pointer]:
+        - /url: https://help.archive.org/help/category/the-wayback-machine/
+      - text: "|"
+      - link "Contact Us" [ref=f46e259] [cursor=pointer]:
+        - /url: https://archive.org/about/contact.php
+      - text: "|"
+      - link "Terms of Service (Dec 31, 2014)" [ref=f46e260] [cursor=pointer]:
+        - /url: https://archive.org/about/terms.php
+  - contentinfo [ref=f46e261]:
+    - generic [ref=f46e262]:
+      - paragraph [ref=f46e263]:
+        - text: The Wayback Machine is an initiative of the
+        - link "Internet Archive" [ref=f46e264] [cursor=pointer]:
+          - /url: //archive.org/
+        - text: ", a 501(c)(3) non-profit, building a digital library of Internet sites and other cultural artifacts in digital form. Other"
+        - link "projects" [ref=f46e265] [cursor=pointer]:
+          - /url: //archive.org/projects/
+        - text: include
+        - link "Open Library" [ref=f46e266] [cursor=pointer]:
+          - /url: https://openlibrary.org/
+        - text: "&"
+        - link "archive-it.org" [ref=f46e267] [cursor=pointer]:
+          - /url: https://archive-it.org
+        - text: .
+      - paragraph [ref=f46e268]:
+        - text: Your use of the Wayback Machine is subject to the Internet Archive's
+        - link "Terms of Use" [ref=f46e269] [cursor=pointer]:
+          - /url: //archive.org/about/terms.php
+        - text: .

@@ -1,0 +1,4 @@
+[    2553ms] [LOG] donation-banner loaded {version: 1.1.1} @ https://archive.org/includes/build/js/archive.min.js?v=0280e9fa:638
+[    2611ms] [LOG] PSA Donation Banner CTA:  [] @ https://archive.org/includes/build/js/archive.min.js?v=0280e9fa:638
+[    2613ms] [LOG] PSA Donation Banner donationOrigin:  {responsiveMode: Desktop, currentWindowWidth: 1200, origin: DonateBanner-20261130EOYdeploy1-WB2026EOYdeploy1Desktop-Desktop} @ https://archive.org/includes/build/js/archive.min.js?v=0280e9fa:638
+[    2639ms] [WARNING] Unable to create a text session because the service is not running. @ https://web.archive.org/web/*/khai.edu*:1

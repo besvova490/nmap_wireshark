@@ -1,0 +1,15 @@
+- generic [ref=f47e7]:
+  - heading "Temporarily Offline" [level=1] [ref=f47e8]
+  - paragraph [ref=f47e9]: Internet Archive services are temporarily offline.
+  - paragraph [ref=f47e10]:
+    - text: Please check our official accounts, including
+    - link "Twitter/X" [ref=f47e11] [cursor=pointer]:
+      - /url: https://twitter.com/internetarchive/
+    - text: ","
+    - link "Bluesky" [ref=f47e12] [cursor=pointer]:
+      - /url: https://bsky.app/profile/did:plc:73dpznbu4wqwtcyurwbiulov
+    - text: or
+    - link "Mastodon" [ref=f47e13] [cursor=pointer]:
+      - /url: https://mastodon.archive.org/deck/@internetarchive
+    - text: for the latest information.
+  - paragraph [ref=f47e14]: We apologize for the inconvenience.
