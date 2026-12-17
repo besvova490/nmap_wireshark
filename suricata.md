@@ -53,7 +53,7 @@
 | Інтерфейс захоплення | `eth1` (інтерфейс лаби, 192.168.56.20) |
 | `HOME_NET` | `[192.168.56.20]` |
 | Джерело правил | **ET Open** (через `suricata-update`) |
-| Завантажено правил | **53 767** (ET Open + власне `local.rules`), 0 failed |
+| Завантажено правил | **53 771** (ET Open + 5 власних у `local.rules`), 0 failed |
 | Логи | `/var/log/suricata/fast.log`, `/var/log/suricata/eve.json` |
 
 Ключові зміни у `/etc/suricata/suricata.yaml`:
@@ -85,16 +85,29 @@ sudo systemctl enable --now suricata
 
 ---
 
-## ✍️ Власне правило: детекція SSH brute force
+## ✍️ Власні правила Suricata + приклади з презентації
 
-Файл `/etc/suricata/rules/local.rules`:
+Згідно із завданням, крім прикладів із презентації (Step 9) написано **два додаткові
+власні правила**. Усі правила лежать в одному файлі `/etc/suricata/rules/local.rules`
+(підключений у `suricata.yaml` першим, до `suricata.rules`):
+
+![local.rules — власні правила + приклади з презентації](suricata/09_custom_rules_file.png)
+
+| SID | Правило | Призначення | Джерело |
+|-----|---------|-------------|---------|
+| `1000001` | CUSTOM SSH Bruteforce Attempt | ≥10 нових SYN на :22 з одного джерела за 30 с | власне |
+| `1000002` | CUSTOM Possible SQL Injection in URI | патерн `UNION ... SELECT` у HTTP URI | **власне, додаткове #1** |
+| `1000003` | CUSTOM Web scanner User-Agent | UA sqlmap/nikto/gobuster/nmap/dirbuster/wfuzz | **власне, додаткове #2** |
+| `10001` | do not read gossip during work | будь-яка HTTP-відповідь клієнту (policy-violation) | приклад із презентації |
+| `10002` | finally pinged | будь-який ICMP | приклад із презентації |
+
+### Правило #1 (SID 1000001) — SSH brute force
 ```
 alert tcp any any -> $HOME_NET 22 (msg:"CUSTOM SSH Bruteforce Attempt"; \
   flow:to_server; flags:S,CE; \
   threshold: type threshold, track by_src, count 10, seconds 30; \
   classtype:attempted-recon; sid:1000001; rev:1;)
 ```
-
 Логіка: якщо з одного джерела за **30 секунд** приходить **≥10 нових TCP-з'єднань**
 (SYN) на порт 22 — це ознака перебору паролів, генерується алерт.
 
@@ -102,6 +115,60 @@ alert tcp any any -> $HOME_NET 22 (msg:"CUSTOM SSH Bruteforce Attempt"; \
 > («лише SYN») **не спрацьовував**: сучасні ОС виставляють у SYN-пакеті ECN-біти
 > (CWR/ECE), і точна маска не збігалася. Рішення — `flags:S,CE`: прапор SYN
 > перевіряється, а ECN-біти ігноруються. Після правки правило коректно рахує з'єднання.
+
+### Додаткове правило #1 (SID 1000002) — SQL-ін'єкція в URI
+```
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"CUSTOM Possible SQL Injection in HTTP URI (UNION SELECT)"; \
+  flow:to_server,established; http.method; content:"GET"; \
+  http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; \
+  classtype:web-application-attack; sid:1000002; rev:1;)
+```
+Матчить GET-запит, де в URI поряд присутні `union` і `select` (класичний патерн
+UNION-based SQLi). Спрацьовує **незалежно від відповіді застосунку** — щойно шкідливий
+URI проходить через сенсор.
+
+### Додаткове правило #2 (SID 1000003) — User-Agent сканера
+```
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"CUSTOM Web scanner User-Agent detected"; \
+  flow:to_server,established; http.user_agent; \
+  pcre:"/(sqlmap|nikto|gobuster|nmap|dirbuster|wfuzz)/i"; \
+  classtype:web-application-attack; sid:1000003; rev:1;)
+```
+Через `pcre` по полю `http.user_agent` ловить звернення від типових інструментів
+сканування/перебору — навіть якщо самі запити ще не «дотягують» до спрацювання
+контентних сигнатур.
+
+### Приклади з презентації (SID 10001, 10002)
+```
+alert http any any -> any any (msg:"do not read gossip during work"; \
+  flow:to_client, established; classtype:policy-violation; sid:10001; rev:1;)
+alert icmp any any -> any any (msg:"finally pinged"; sid:10002; rev:1;)
+```
+
+### Перевірка конфігурації
+```bash
+sudo suricata -T -c /etc/suricata/suricata.yaml -v
+sudo systemctl restart suricata
+```
+![suricata -T — перевірка конфігурації](suricata/10_suricata_test.png)
+
+### Усі 5 правил у дії (перевірено наживо)
+
+Трафік згенеровано з хоста `192.168.56.1` (`ping` + `curl` з SQLi-URI та UA сканера);
+усі п'ять правил спрацювали і потрапили у `fast.log`:
+
+![fast.log — спрацювання власних правил і прикладів](suricata/11_custom_rules_fastlog.png)
+![eve.json — зведення алертів за SID](suricata/12_custom_rules_summary.png)
+
+> Власні правила `1000002`/`1000003` підтверджено ще й «рідними» сигнатурами ET Open
+> (`2010963 ET WEB_SERVER SELECT USER SQL Injection`, `2008538 ET SCAN Sqlmap`), що
+> валідує коректність написаних сигнатур. Команди відтворення:
+> ```bash
+> ping -c4 192.168.56.20                                   # -> 10002 finally pinged
+> curl http://192.168.56.20/                               # -> 10001 do not read gossip
+> curl "http://192.168.56.20/vulnerabilities/sqli/?id=1' UNION SELECT user,password FROM users-- -&Submit=Submit"  # -> 1000002
+> curl -A "gobuster/3.6" http://192.168.56.20/             # -> 1000003
+> ```
 
 ---
 
