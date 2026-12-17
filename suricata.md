@@ -79,7 +79,9 @@ sudo systemctl enable --now suricata
 ```
 > `suricata -T` → *«Configuration provided was successfully loaded»* — стенд готовий.
 
-![Тест конфігурації та старт Suricata](suricata/01_suricata_test.png)
+> 📸 _Скріншот (додати):_ `suricata/01_suricata_test.png` — вивід `suricata -T` та `systemctl status suricata`.
+<!-- ![Тест конфігурації та старт Suricata](suricata/01_suricata_test.png) -->
+
 
 ---
 
@@ -109,17 +111,17 @@ alert tcp any any -> $HOME_NET 22 (msg:"CUSTOM SSH Bruteforce Attempt"; \
 
 | # | Атака | Інструмент і команда | SID / сигнатура | Детекція | Коментар |
 |---|-------|----------------------|-----------------|:--------:|----------|
-| 1 | Сканування портів (SYN) | `sudo nmap -sS -sV 192.168.56.20` | `2001219` ET SCAN Potential SSH Scan; ET SCAN NMAP | ✅ | Гучне сканування, класично ловиться |
-| 2 | Агресивне скан.+ NSE/OS | `sudo nmap -A -T4 192.168.56.20` | ET SCAN / ET POLICY | ✅ | Багато алертів через NSE-скрипти |
-| 3 | SSH brute force | `hydra -l ubuntu -P rockyou.txt -t4 ssh://192.168.56.20` | **`1000001` CUSTOM SSH Bruteforce** + ET SSH | ✅ | Спрацьовує власне правило (перевірено) |
-| 4 | SQL-ін'єкція | `sqlmap -u ".../sqli/?id=1&Submit=Submit" --cookie=... --dbs` | ET WEB_SERVER SQL Injection | 🟡 | Залежить від сигнатур ET WEB_SERVER |
-| 5 | Перебір директорій | `gobuster dir -u http://192.168.56.20/ -w common.txt` | ET SCAN / ET POLICY (багато 404) | 🟡 | Ловиться як web-скан за патерном |
-| 6 | SYN flood (DoS) | `sudo hping3 -S --flood -p 80 192.168.56.20` | ET DOS | ✅ | Велика кількість SYN за секунду |
+| 1 | Сканування портів + OS/версії | `sudo nmap -sS -sV -O 192.168.56.20` | `2018489` ET SCAN NMAP OS Detection Probe; `2001219` ET SCAN Potential SSH Scan; `2010935-939` ET SCAN Suspicious inbound to MSSQL/Oracle/PostgreSQL/mySQL; `2002910` ET SCAN Potential VNC Scan | ✅ | Гучне сканування — безліч ET SCAN сигнатур |
+| 2 | Агресивне скан. + NSE | `sudo nmap -A -T4 192.168.56.20` | ET SCAN (ті самі) + `2200025/2200130` SURICATA ICMPv4/TCP anomalies | ✅ | NSE/OS-проби дають ще більше алертів |
+| 3 | SSH brute force | `hydra -l ubuntu -P rockyou.txt -t4 ssh://192.168.56.20` | **`1000001` CUSTOM SSH Bruteforce** (власне); `2006546` ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce; `2001219` ET SCAN Potential SSH Scan | ✅ | Спрацьовує і власне правило, і ET SCAN |
+| 4 | SQL-ін'єкція | `sqlmap -u ".../sqli/?id=1&Submit=Submit" --cookie=... --dbs` | `2016935` ET WEB_SERVER SQL Injection Select Sleep Time Delay; `2053479` ET WEB_SERVER Possible SQL Injection WAITFOR DELAY | ✅ | Детектується надійно (десятки алертів) |
+| 5 | Перебір директорій | `gobuster dir -u http://192.168.56.20/ -w common.txt` | `2100993` GPL WEB_SERVER iisadmin access; `2101877` GPL WEB_SERVER printenv access; `2101201` GPL WEB_SERVER 403 Forbidden | ✅ | Перебір URL ловиться GPL WEB_SERVER сигнатурами |
+| 6 | SYN flood (DoS) | `sudo hping3 -S -p 80 --flood --rand-source 192.168.56.20` | `2400000+` ET DROP Spamhaus DROP Listed Traffic Inbound | ✅ | `--rand-source` → спуфлені IP з Spamhaus DROP списків |
 | 6b| Slowloris (DoS) | `slowloris 192.168.56.20 -p 80` | — | ❌ | «Тихий» DoS, мало трафіку → **бонус** |
 | 7 | ARP-spoofing (опц.) | `sudo bettercap -iface eth2 -eval "arp.spoof on"` | — | 🟡 | L2-атака, потрібні окремі правила |
 
-> SID можуть відрізнятися залежно від версії набору ET Open. Фінальні значення беруться
-> з реального `fast.log` під час виконання.
+> SID можуть відрізнятися залежно від версії набору ET Open — тут наведені фактичні
+> значення з реального `fast.log` стенду (див. скріншоти нижче).
 
 ### Перевірено наживо на стенді
 
@@ -146,21 +148,30 @@ alert tcp any any -> $HOME_NET 22 (msg:"CUSTOM SSH Bruteforce Attempt"; \
 > конвеєр захоплення → детекція → лог працює end-to-end.
 
 ### Скріншоти по атаках
-Для кожної атаки — пара скрінів: `fast.log` (короткий алерт) і `eve.json` (деталі JSON).
 
-**Атака 1 — nmap SYN scan**
-![nmap — fast.log](suricata/02_nmap_fastlog.png)
-![nmap — eve.json](suricata/03_nmap_eve.png)
+Зліва — термінал атакера (Kali), справа — `fast.log` на цілі з Suricata.
 
-**Атака 3 — hydra SSH brute force (власне правило)**
+**Атака 1 — nmap (сканування портів + OS detection)**
+Результат nmap у Kali і потік ET SCAN-алертів на сенсорі:
+![nmap — скан + результат](suricata/02_nmap_scan.png)
+![nmap — fast.log (ET SCAN NMAP OS Detection Probe, DB-port scans)](suricata/03_nmap_fastlog.png)
+
+**Атака 3 — hydra SSH brute force**
+Hydra перебирає пароль по SSH; Suricata фіксує `ET SCAN LibSSH ... Likely BruteForce`:
 ![hydra — fast.log](suricata/04_hydra_fastlog.png)
-![hydra — eve.json](suricata/05_hydra_eve.png)
 
 **Атака 4 — sqlmap (DVWA)**
-![sqlmap — fast.log](suricata/06_sqlmap_fastlog.png)
+sqlmap шле ін'єкції; десятки `ET WEB_SERVER SQL Injection Select Sleep Time Delay`:
+![sqlmap — fast.log](suricata/05_sqlmap_fastlog.png)
+
+**Атака 5 — gobuster (перебір директорій)**
+Перебір URL і спрацювання `GPL WEB_SERVER iisadmin/printenv/403 Forbidden`:
+![gobuster — знайдені директорії](suricata/06_gobuster_dirs.png)
+![gobuster — fast.log](suricata/07_gobuster_fastlog.png)
 
 **Атака 6 — hping3 SYN flood**
-![hping3 — fast.log](suricata/07_hping3_fastlog.png)
+Флуд із `--rand-source`; спуфлені IP тригерять `ET DROP Spamhaus DROP Listed Traffic`:
+![hping3 — SYN flood + fast.log](suricata/08_hping3_flood.png)
 
 ---
 
