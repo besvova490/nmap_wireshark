@@ -1,0 +1,26 @@
+# Вразливі сервіси цілі.
+# __LAB_IP__ підставляється провіженером (192.168.56.20).
+
+services:
+  dvwa-db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: dvwa
+      MYSQL_DATABASE: dvwa
+      MYSQL_USER: dvwa
+      MYSQL_PASSWORD: p@ssw0rd
+    restart: unless-stopped
+
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    depends_on:
+      - dvwa-db
+    environment:
+      DB_SERVER: dvwa-db
+      DB_DATABASE: dvwa
+      DB_USERNAME: dvwa
+      DB_PASSWORD: p@ssw0rd
+    # Прив'язка лише до host-only IP лаби, не назовні.
+    ports:
+      - "__LAB_IP__:80:80"
+    restart: unless-stopped

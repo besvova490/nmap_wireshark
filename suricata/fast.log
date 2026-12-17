@@ -1,0 +1,5 @@
+12/17/2026-16:09:20.101382  [**] [1:2001219:20] ET SCAN Potential SSH Scan [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.56.1:50187 -> 192.168.56.20:22
+12/17/2026-16:09:20.633117  [**] [1:1000001:1] CUSTOM SSH Bruteforce Attempt [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.56.1:50192 -> 192.168.56.20:22
+12/17/2026-16:09:57.206782  [**] [1:1000001:1] CUSTOM SSH Bruteforce Attempt [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.56.1:51222 -> 192.168.56.20:22
+12/17/2026-16:09:57.788420  [**] [1:2101201:12] GPL WEB_SERVER 403 Forbidden [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 192.168.56.20:80 -> 192.168.56.1:51231
+12/17/2026-16:09:57.784952  [**] [1:2221036:1] SURICATA HTTP Response excessive header repetition [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 192.168.56.20:80 -> 192.168.56.1:51229
