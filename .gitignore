@@ -1,0 +1,23 @@
+# WiFi captures / handshakes — НЕ комітити (містять дані реальних мереж)
+*.pcap
+*.pcapng
+*.cap
+*.ivs
+*.hccapx
+*.hc22000
+HS_*
+
+# Знайдені паролі / результати крекінгу
+cracked.txt
+*.potfile
+hashcat.log
+hashcat.restore
+
+# Словники (великі + чутливі)
+rockyou*.txt
+*_wpa.txt
+digits*.txt
+wordlist.txt
+
+# macOS
+.DS_Store
