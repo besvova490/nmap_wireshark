@@ -16,14 +16,18 @@ monitor mode, injection) на macOS не працює — для цього по
 Через [Homebrew](https://brew.sh):
 
 ```sh
-brew install hashcat hcxtools aircrack-ng
+brew install hashcat aircrack-ng
 ```
 
 | Пакет | Навіщо |
 |-------|--------|
 | `hashcat` | основний крекер; на M3 рахує на GPU (backend Metal) |
-| `hcxtools` | конвертація `.pcap` → формат hashcat (`.hc22000`) |
-| `aircrack-ng` | простий CPU-варіант і перевірка наявності handshake |
+| `aircrack-ng` | CPU-варіант, перевірка наявності handshake, читає `.pcap` напряму |
+
+> ⚠️ **`hcxtools` на macOS НЕ встановлюється** — пакет Linux-only
+> (`brew` каже «Linux is required»). А саме в ньому `hcxpcapngtool`, що конвертує
+> `.pcap` → `.hc22000` для hashcat. Тому конвертацію роблять **на Kali** (див. нижче),
+> або працюють на Mac через `aircrack-ng`, який конвертер не потребує.
 
 Переконатися, що hashcat бачить GPU:
 
@@ -70,10 +74,17 @@ aircrack-ng ~/HS_<BSSID>_<SSID>.pcap
 Саме цей порядок використовують на практиці. Кожен крок — логічне припущення, а не
 знання конкретного пароля.
 
+**Крок 0 — конвертація (робиться на Kali, бо `hcxtools` на macOS немає):**
+
 ```sh
-# конвертувати один раз
-hcxpcapngtool -o hs.hc22000 ~/HS_<BSSID>_<SSID>.pcap
+# на Kali
+hcxpcapngtool -o hs.hc22000 HS_<BSSID>_<SSID>.pcap
+# перенести крихітний .hc22000 на Mac
+scp hs.hc22000 <user>@<mac-ip>:~/
 ```
+
+Далі всі команди hashcat нижче — вже на Mac (GPU M3). Якщо не хочеш нічого
+конвертувати — лишайся на `aircrack-ng` (розділ «Повністю на Mac без hashcat» нижче).
 
 ### Етап 1. Словник + правила (людські паролі)
 
@@ -119,13 +130,24 @@ hashcat -m 22000 hs.hc22000 --show
 3. змішані маски / weakpass      → резерв
 ```
 
-## 🐢 Простий варіант без hashcat (CPU, aircrack-ng)
+## 🐢 Повністю на Mac без hashcat (CPU, aircrack-ng)
 
+`aircrack-ng` читає `.pcap` **напряму** — конвертер (`hcxtools`) не потрібен. Але він
+**тільки словниковий**, масок не вміє.
+
+Словникова атака:
 ```sh
 aircrack-ng -w ~/rockyou_wpa.txt ~/HS_<BSSID>_<SSID>.pcap
 ```
 
-Повільніше (тільки CPU, без масок), але для невеликого словника достатньо.
+«Маска» 8 цифр через згенерований словник (аналог `?d×8`):
+```sh
+# усі числа 00000000–99999999 (файл ~900 МБ)
+seq -w 0 99999999 > ~/digits8.txt
+aircrack-ng -w ~/digits8.txt ~/HS_<BSSID>_<SSID>.pcap
+```
+
+Повільніше (тільки CPU), але не потребує Kali для конвертації.
 
 ---
 
