@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Wordlists (large, downloadable — don't commit)
+wifi/rockyou.txt
+wifi/rockyou_wpa.txt
+
+wifi/HS_*.pcap
+wifi/hs.*
